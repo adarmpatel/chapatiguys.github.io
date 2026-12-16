@@ -3,9 +3,7 @@
 @layer base {
   html,
   body {
-    background-color: #30150F;
-    background-image: linear-gradient(to bottom, #FAF5EC 0%, #FAF5EC 50%, #30150F 50%, #30150F 100%);
-    background-repeat: no-repeat;
+    background-color: #F2C656;
     color: #30150F;
     margin: 0;
     padding: 0;
@@ -14,7 +12,7 @@
   }
 }
 
-/* Custom scrollbar styling matching our brand brown color */
+/* Custom scrollbar styling matching our brand brown & mustard accent */
 ::-webkit-scrollbar {
   width: 10px;
 }
@@ -29,7 +27,7 @@
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #4a2218;
+  background: #F2C656;
 }
 
 * {
@@ -65,7 +63,7 @@
 .animate-menu-marquee {
   display: flex;
   width: max-content;
-  animation: chapati-marquee 128s linear infinite;
+  animation: chapati-marquee 200s linear infinite;
 }
 
 @keyframes which-arrow-bob {
@@ -89,11 +87,45 @@
   animation: chapati-marquee 34s linear infinite;
 }
 
+@keyframes chapati-heart-float {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 2px, 0) scale(0.65) rotate(0deg);
+  }
+  8% {
+    opacity: 1;
+    transform: translate3d(calc(-50% + 5px), -8px, 0) scale(1.04) rotate(6deg);
+  }
+  20% {
+    opacity: 0.92;
+    transform: translate3d(calc(-50% + 11px), -22px, 0) scale(1) rotate(8deg);
+  }
+  35% {
+    opacity: 0.56;
+    transform: translate3d(calc(-50% - 9px), -41px, 0) scale(0.96) rotate(-7deg);
+  }
+  49% {
+    opacity: 0.2;
+    transform: translate3d(calc(-50% - 3px), -56px, 0) scale(0.9) rotate(-2deg);
+  }
+  57%,
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(-50% + 2px), -68px, 0) scale(0.82) rotate(2deg);
+  }
+}
+
+.animate-chapati-heart-float {
+  animation: chapati-heart-float 4.8s linear infinite both;
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-chapati-marquee,
   .animate-menu-marquee,
   .animate-which-arrow,
-  .animate-shop-slider {
+  .animate-shop-slider,
+  .animate-chapati-heart-float {
     animation: none;
   }
 }
